@@ -1,0 +1,36 @@
+/* Official Tic-Tac-Toe tutorial styles */
+
+/* Make button squares */
+.square {
+  background: #fff;
+  border: 2px solid #999;
+  padding: 0;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 34px;
+  height: 50px;
+  width: 50px;
+  margin-right: -1px;
+  margin-top: -1px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Board rows */
+.board-row:after {
+  clear: both;
+  content: "";
+  display: table;
+}
+
+/* Display moves list */
+.game-info ol,
+.game-info ul {
+  padding-left: 30px;
+}
+
+/* Basic layout */
+.game {
+  display: flex;
+  flex-direction: row;
+}

@@ -1,0 +1,162 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Full screen center */
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Game container */
+.game {
+  display: flex;
+  gap: 40px;
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Board section */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Status text */
+.status {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Board rows */
+.board-row {
+  display: flex;
+}
+
+/* Square buttons */
+.square {
+  width: 80px;
+  height: 80px;
+  margin: 5px;
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 12px;
+  border: none;
+  background: #f3f4f6;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.square:hover {
+  background: #e0e7ff;
+  transform: scale(1.05);
+}
+
+.square:active {
+  transform: scale(0.95);
+}
+
+/* Game info (move history) */
+.game-info {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.game-info ol {
+  padding-left: 20px;
+}
+
+.game-info button {
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #667eea;
+  color: white;
+  transition: background 0.2s;
+}
+
+.game-info button:hover {
+  background: #5a67d8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Board wrapper */
+.board-wrapper {
+  position: relative;
+}
+
+/* Confetti container */
+.confetti {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Confetti pieces */
+.confetti::before,
+.confetti::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(circle, #ff0 6px, transparent 7px),
+    radial-gradient(circle, #ff5252 6px, transparent 7px),
+    radial-gradient(circle, #40c4ff 6px, transparent 7px),
+    radial-gradient(circle, #69f0ae 6px, transparent 7px);
+  background-size: 60px 60px;
+  animation: popper 1.2s ease-out forwards;
+}
+
+/* Explosion animation */
+@keyframes popper {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Glow effect on win */
+.celebrate .square {
+  animation: glow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(118, 75, 162, 0.9);
+  }
+}
